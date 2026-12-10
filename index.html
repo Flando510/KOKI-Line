@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>KOKI LINE GT3 – 3D PC Rennspiel</title>
+<title>KOKI LINE – 3D GT3 Rennspiel</title>
 <style>
   :root {
     --bg: #050914;
@@ -375,7 +375,7 @@
     </div>
     <div class="turbo-box">
       <div class="turbo-top">
-        <span>GT-BOOST (BEGRENZT)</span>
+        <span>GT-TURBO (BEGRENZT)</span>
         <span><span id="hud-turbo">100</span>%</span>
       </div>
       <div class="turbo-bar">
@@ -385,19 +385,19 @@
   </div>
   <div class="hud-col" style="align-items:flex-end;">
     <div class="badge"><span id="hud-speed">0</span> KM/H</div>
-    <div class="badge" style="font-size:11.5px;color:var(--muted);">WASD/Pfeile • Space Drift/Boost • R Reset • P Pause</div>
+    <div class="badge" style="font-size:11.5px;color:var(--muted);">WASD/Pfeile • Space Drift/Turbo • R Reset • P Pause</div>
   </div>
 </div>
 
 <div class="countdown hidden" id="countdown">3</div>
 
-<!-- STARTMENÜ MIT LIVE-3D-GT3-AUTO NEBENAN -->
+<!-- STARTMENÜ MIT LIVE-3D-AUTO NEBENAN -->
 <div class="overlay" id="start-overlay">
   <aside class="menu-sidebar">
     <div class="header">
       <div>
-        <div class="logo">KOKI LINE GT3</div>
-        <div class="sub">GT3-Rundkurse, Bremszonen, Banden &amp; 6 Boliden</div>
+        <div class="logo">KOKI LINE</div>
+        <div class="sub">GT3-Streckenoptik, Curbs, Banden &amp; 6 Boliden</div>
       </div>
       <div class="audio-ctrl">
         <button type="button" class="btn-sec" id="btn-mute" style="padding:5px 10px;">🔊 AN</button>
@@ -406,26 +406,26 @@
     </div>
 
     <div>
-      <div class="sec-title">1. GT3-Auto wählen (rechts in 3D)</div>
+      <div class="sec-title">1. Auto wählen (rechts in 3D)</div>
       <div class="car-grid" id="car-list"></div>
     </div>
 
     <div>
-      <div class="sec-title">2. Rundkurs wählen</div>
+      <div class="sec-title">2. Rennstrecke wählen</div>
       <div class="track-grid" id="track-list"></div>
     </div>
 
     <div class="sub">
-      <strong>Steuerung:</strong> W/A/S/D oder Pfeile = Gas/Bremse/Lenken • <strong>Leertaste</strong> = Drift &amp; begrenzter Boost • <strong>R</strong> = Reset • <strong>P / Esc</strong> = Pause
+      <strong>Steuerung:</strong> W/A/S/D oder Pfeile = Fahren &amp; Lenken • <strong>Leertaste</strong> = Drift &amp; begrenzter Turbo • <strong>R</strong> = Reset • <strong>P / Esc</strong> = Pause
     </div>
 
-    <button type="button" class="btn-gold" id="btn-start">GT3-RENNEN STARTEN</button>
+    <button type="button" class="btn-gold" id="btn-start">RENNEN STARTEN</button>
   </aside>
 
   <div class="preview-tag" id="preview-tag">
-    <div style="font-size:11px;color:var(--cyan);font-weight:800;">3D-GT3-GARAGE</div>
+    <div style="font-size:11px;color:var(--cyan);font-weight:800;">3D-GARAGE</div>
     <div style="font-size:18px;font-weight:950;" id="preview-car-name">911 GT3-Spec</div>
-    <div style="font-size:12px;color:var(--muted);" id="preview-car-desc">Straffes Heck, präzises Einlenken &amp; starke Bremse</div>
+    <div style="font-size:12px;color:var(--muted);" id="preview-car-desc">Präzises Einlenken &amp; bissige Bremsen in Kurven</div>
   </div>
 </div>
 
@@ -456,7 +456,7 @@
 </div>
 
 <script>
-const BEST_PREFIX = 'koki_line_gt3_best_v1_';
+const BEST_PREFIX = 'koki_line_gt3_map_v1_';
 const TOTAL_LAPS = 3;
 
 const CARS = [
@@ -464,7 +464,7 @@ const CARS = [
     id: 'gt3_911',
     name: '911 GT3-Spec',
     shape: 'porsche',
-    bodyColor: 0xe2e8f0,
+    bodyColor: 0xf1f5f9,
     accentColor: 0xef4444,
     wheelColor: 0x0f172a,
     topSpeed: 82,
@@ -564,66 +564,116 @@ const CARS = [
   }
 ];
 
-// Echte Rundkurse mit Bremszonen, Schikanen & Leitplanken (ohne Arcade-Sprungrampen)
 const TRACKS = [
   {
-    id: 'alpen_ring',
-    name: 'Red-Bull-Alpen-Ring',
-    skyColor: 0x071324,
-    fogColor: 0x071324,
-    groundColor: 0x0f261b,
-    roadColor: 0x1e293b,
-    railColor: 0xef4444,
-    propColor: 0x14532d,
+    id: 'alpen_gp',
+    name: 'Alpen-GP-Circuit',
+    skyTop: 0x0ea5e9,
+    skyBottom: 0xbae6fd,
+    fogColor: 0x7dd3fc,
+    groundColor: 0x1e3a29,
+    runoffColor: 0x334155,
+    asphaltColor: 0x262b34,
+    curbA: 0xdc2626,
+    curbB: 0xf8fafc,
+    railColor: 0xe2e8f0,
+    propColor: 0x166534,
     propType: 'tree',
-    roadWidth: 25,
+    roadWidth: 26,
     points: [
-      [0, -110], [85, -108], [138, -62], [112, -12],
-      [146, 48], [104, 118], [24, 96], [-42, 128],
-      [-124, 108], [-142, 34], [-86, -16], [-132, -74],
-      [-75, -112]
+      [0, -112], [88, -108], [142, -58], [110, -8],
+      [148, 52], [102, 120], [22, 96], [-44, 128],
+      [-126, 108], [-144, 32], [-86, -18], [-134, -76],
+      [-76, -113]
     ],
-    boosts: [[42, -109], [122, 82], [-82, 118], [-108, -92]]
+    boosts: [[44, -110], [124, 84], [-84, 118], [-110, -94]]
   },
   {
     id: 'wuesten_gp',
-    name: 'Wüsten-GP-Rundkurs',
-    skyColor: 0x1e1308,
-    fogColor: 0x1e1308,
-    groundColor: 0x3b2612,
-    roadColor: 0x262626,
+    name: 'Wüsten-GP-International',
+    skyTop: 0xd97706,
+    skyBottom: 0xfde68a,
+    fogColor: 0xfcd34d,
+    groundColor: 0x7c5328,
+    runoffColor: 0x57432b,
+    asphaltColor: 0x292524,
+    curbA: 0xea580c,
+    curbB: 0xfef3c7,
     railColor: 0xfbbf24,
-    propColor: 0x92400e,
+    propColor: 0x9a3412,
     propType: 'rock',
-    roadWidth: 25.5,
+    roadWidth: 26.5,
     points: [
-      [0, -115], [92, -112], [144, -48], [96, 4],
-      [145, 62], [92, 124], [12, 104], [-65, 126],
-      [-136, 92], [-128, 15], [-78, -24], [-134, -84],
-      [-72, -116]
+      [0, -116], [94, -112], [146, -46], [96, 6],
+      [146, 64], [92, 124], [12, 104], [-66, 126],
+      [-138, 92], [-128, 16], [-78, -24], [-134, -84],
+      [-72, -117]
     ],
-    boosts: [[48, -113], [118, 92], [-98, 108], [-102, -98]]
+    boosts: [[48, -114], [118, 92], [-98, 108], [-102, -98]]
   },
   {
-    id: 'nacht_circuit',
-    name: 'Nacht-Circuit-GT',
-    skyColor: 0x050914,
-    fogColor: 0x050914,
-    groundColor: 0x0a1224,
-    roadColor: 0x1a2336,
+    id: 'nacht_gp',
+    name: 'Nacht-Flutlicht-Circuit',
+    skyTop: 0x050b1d,
+    skyBottom: 0x172554,
+    fogColor: 0x0f172a,
+    groundColor: 0x0b1324,
+    runoffColor: 0x1e293b,
+    asphaltColor: 0x1d222d,
+    curbA: 0x0284c7,
+    curbB: 0xf8fafc,
     railColor: 0x38bdf8,
     propColor: 0x38bdf8,
-    propType: 'light',
-    roadWidth: 24.5,
+    propType: 'floodlight',
+    roadWidth: 25.5,
     points: [
-      [0, -108], [78, -105], [136, -55], [118, 12],
-      [142, 82], [75, 122], [-5, 86], [-68, 124],
+      [0, -110], [82, -106], [138, -54], [118, 12],
+      [144, 82], [75, 122], [-5, 86], [-68, 124],
       [-138, 96], [-142, 22], [-88, -28], [-128, -82],
-      [-68, -109]
+      [-68, -110]
     ],
-    boosts: [[40, -106], [128, 46], [-36, 104], [-108, -54]]
+    boosts: [[42, -108], [128, 46], [-36, 104], [-108, -54]]
   }
 ];
+
+// Prozedurale Asphalt-Textur mit Körnung & Mittellinie
+function makeAsphaltTexture(baseHex) {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext('2d');
+  const col = new THREE.Color(baseHex);
+  g.fillStyle = `rgb(${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)})`;
+  g.fillRect(0, 0, 256, 256);
+
+  for (let i = 0; i < 4500; i++) {
+    const x = Math.random() * 256;
+    const y = Math.random() * 256;
+    const v = Math.random() > 0.5 ? 255 : 0;
+    g.fillStyle = `rgba(${v},${v},${v},0.06)`;
+    g.fillRect(x, y, 2, 2);
+  }
+
+  // Weiße Randlinien & gestrichelte Mittellinie
+  g.strokeStyle = 'rgba(248, 250, 252, 0.42)';
+  g.lineWidth = 5;
+  g.beginPath();
+  g.moveTo(14, 0); g.lineTo(14, 256);
+  g.moveTo(242, 0); g.lineTo(242, 256);
+  g.stroke();
+
+  g.setLineDash([22, 18]);
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(128, 0); g.lineTo(128, 256);
+  g.stroke();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1, 55);
+  return tex;
+}
 
 // Web Audio Engine
 const sound = {
@@ -766,19 +816,21 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 900);
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 950);
 
-const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.95);
+const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x1e293b, 1.05);
 scene.add(hemiLight);
 
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.35);
-dirLight.position.set(90, 150, 70);
+const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+dirLight.position.set(95, 160, 75);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.width = 1024;
 dirLight.shadow.mapSize.height = 1024;
-const dCam = 185;
+const dCam = 190;
 dirLight.shadow.camera.left = -dCam;
 dirLight.shadow.camera.right = dCam;
 dirLight.shadow.camera.top = dCam;
@@ -799,7 +851,7 @@ window.addEventListener('resize', () => {
 
 let selectedCarId = CARS[0].id;
 let selectedTrackId = TRACKS[0].id;
-let mode = 'menu'; // 'menu' | 'countdown' | 'racing' | 'paused' | 'finished'
+let mode = 'menu';
 let countdown = 3.2;
 let lastDigit = 4;
 let raceTime = 0;
@@ -837,8 +889,8 @@ function saveBest(trackId, t) {
 
 function createGT3Mesh(spec) {
   const g = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({ color: spec.bodyColor, metalness: 0.45, roughness: 0.28 });
-  const accMat = new THREE.MeshStandardMaterial({ color: spec.accentColor, metalness: 0.55, roughness: 0.25 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: spec.bodyColor, metalness: 0.5, roughness: 0.25 });
+  const accMat = new THREE.MeshStandardMaterial({ color: spec.accentColor, metalness: 0.6, roughness: 0.22 });
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.55 });
   const wheelMat = new THREE.MeshStandardMaterial({ color: spec.wheelColor, roughness: 0.8 });
 
@@ -852,7 +904,6 @@ function createGT3Mesh(spec) {
   cabin.castShadow = true;
   g.add(cabin);
 
-  // Frontsplitter & GT3-Heckflügel
   const splitter = new THREE.Mesh(new THREE.BoxGeometry(3.48, 0.14, 0.65), darkMat);
   splitter.position.set(0, 0.38, 2.75);
   g.add(splitter);
@@ -905,7 +956,7 @@ function buildShowroom() {
 
   const ped = new THREE.Mesh(
     new THREE.CylinderGeometry(7.2, 8.2, 0.6, 36),
-    new THREE.MeshStandardMaterial({ color: 0x0f1e3d, metalness: 0.4, roughness: 0.4 })
+    new THREE.MeshStandardMaterial({ color: 0x0f1e3d, metalness: 0.45, roughness: 0.35 })
   );
   ped.position.set(0, 0.3, 0);
   ped.receiveShadow = true;
@@ -913,7 +964,7 @@ function buildShowroom() {
 
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(7.35, 0.14, 12, 48),
-    new THREE.MeshBasicMaterial({ color: trk.railColor })
+    new THREE.MeshBasicMaterial({ color: trk.curbA })
   );
   ring.rotation.x = Math.PI / 2;
   ring.position.set(0, 0.62, 0);
@@ -963,10 +1014,10 @@ function renderMenu() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `pick-btn ${t.id === selectedTrackId ? 'active' : ''}`;
-    const hex = '#' + t.railColor.toString(16).padStart(6, '0');
+    const hex = '#' + t.curbA.toString(16).padStart(6, '0');
     btn.innerHTML = `
       <div class="pick-head"><span>${t.name}</span><span class="dot" style="background:${hex};"></span></div>
-      <div class="stat-row"><span>Breite: ${t.roadWidth}m • ${TOTAL_LAPS} Runden</span><span style="color:var(--gold);">${best !== null ? best.toFixed(2) + 's' : 'Best: --'}</span></div>
+      <div class="stat-row"><span>GT-Strecke • ${TOTAL_LAPS} Runden</span><span style="color:var(--gold);">${best !== null ? best.toFixed(2) + 's' : 'Best: --'}</span></div>
     `;
     btn.onclick = () => {
       selectedTrackId = t.id;
@@ -988,74 +1039,125 @@ function clearTrackWorld() {
 function buildTrack(trackId) {
   clearTrackWorld();
   const trk = TRACKS.find(t => t.id === trackId) || TRACKS[0];
-  scene.background = new THREE.Color(trk.skyColor);
-  scene.fog = new THREE.FogExp2(trk.fogColor, 0.0024);
+  scene.background = new THREE.Color(trk.skyBottom);
+  scene.fog = new THREE.FogExp2(trk.fogColor, 0.0022);
 
+  // Terrain-Boden
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(900, 900),
+    new THREE.PlaneGeometry(950, 950),
     new THREE.MeshStandardMaterial({ color: trk.groundColor, roughness: 0.92 })
   );
   ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -0.1;
+  ground.position.y = -0.14;
   ground.receiveShadow = true;
   worldGroup.add(ground);
 
   const pts = trk.points.map(([x, z]) => new THREE.Vector3(x, 0, z));
   trackCurve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.45);
-  trackSamples = trackCurve.getSpacedPoints(320);
+  trackSamples = trackCurve.getSpacedPoints(340);
 
   const halfW = trk.roadWidth * 0.5;
-  const roadVerts = [];
-  const roadIndices = [];
-  const railHeight = 1.5;
+  const runoffHalf = halfW + 4.2;
+  const curbHalf = halfW + 1.3;
+  const railDist = runoffHalf + 0.5;
+  const railHeight = 1.45;
 
-  const leftWallVerts = [];
-  const leftWallIdx = [];
-  const rightWallVerts = [];
-  const rightWallIdx = [];
+  const runoffVerts = [], runoffIdx = [];
+  const roadVerts = [], roadUvs = [], roadIdx = [];
+  const leftWallVerts = [], leftWallIdx = [];
+  const rightWallVerts = [], rightWallIdx = [];
+
+  const curbMatA = new THREE.MeshStandardMaterial({ color: trk.curbA, roughness: 0.65 });
+  const curbMatB = new THREE.MeshStandardMaterial({ color: trk.curbB, roughness: 0.65 });
+  const curbGeo = new THREE.BoxGeometry(1.3, 0.14, 2.7);
 
   for (let i = 0; i < trackSamples.length; i++) {
     const p = trackSamples[i];
     const next = trackSamples[(i + 1) % trackSamples.length];
     const tan = new THREE.Vector3().subVectors(next, p).setY(0).normalize();
     const right = new THREE.Vector3(-tan.z, 0, tan.x);
+    const yaw = Math.atan2(tan.x, tan.z);
 
+    // Auslaufzone
+    const roL = p.clone().addScaledVector(right, -runoffHalf);
+    const roR = p.clone().addScaledVector(right, runoffHalf);
+    runoffVerts.push(roL.x, 0.01, roL.z, roR.x, 0.01, roR.z);
+
+    // Asphalt-Fahrbahn
     const l = p.clone().addScaledVector(right, -halfW);
     const r = p.clone().addScaledVector(right, halfW);
-    roadVerts.push(l.x, 0.05, l.z, r.x, 0.05, r.z);
+    roadVerts.push(l.x, 0.06, l.z, r.x, 0.06, r.z);
+    const vCoord = i / 6;
+    roadUvs.push(0, vCoord, 1, vCoord);
 
-    const lb = p.clone().addScaledVector(right, -(halfW + 0.45));
-    const rb = p.clone().addScaledVector(right, halfW + 0.45);
+    // Rot-weiße Curbs an beiden Seiten
+    if (i % 2 === 0) {
+      const cMat = (i / 2) % 2 === 0 ? curbMatA : curbMatB;
+      const cL = p.clone().addScaledVector(right, -curbHalf);
+      const cR = p.clone().addScaledVector(right, curbHalf);
+
+      const mL = new THREE.Mesh(curbGeo, cMat);
+      mL.position.set(cL.x, 0.07, cL.z);
+      mL.rotation.y = yaw;
+      mL.receiveShadow = true;
+      worldGroup.add(mL);
+
+      const mR = new THREE.Mesh(curbGeo, cMat);
+      mR.position.set(cR.x, 0.07, cR.z);
+      mR.rotation.y = yaw;
+      mR.receiveShadow = true;
+      worldGroup.add(mR);
+    }
+
+    // Leitplanken am äußeren Rand der Auslaufzone
+    const lb = p.clone().addScaledVector(right, -railDist);
+    const rb = p.clone().addScaledVector(right, railDist);
     leftWallVerts.push(lb.x, 0, lb.z, lb.x, railHeight, lb.z);
     rightWallVerts.push(rb.x, 0, rb.z, rb.x, railHeight, rb.z);
 
     if (i < trackSamples.length - 1) {
       const a = i * 2;
-      roadIndices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      runoffIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+      roadIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
       leftWallIdx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
       rightWallIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
     }
   }
+
   const lastA = (trackSamples.length - 1) * 2;
-  roadIndices.push(lastA, 0, lastA + 1, lastA + 1, 0, 1);
+  runoffIdx.push(lastA, 0, lastA + 1, lastA + 1, 0, 1);
+  roadIdx.push(lastA, 0, lastA + 1, lastA + 1, 0, 1);
   leftWallIdx.push(lastA, 0, lastA + 1, lastA + 1, 0, 1);
   rightWallIdx.push(lastA, lastA + 1, 0, lastA + 1, 1, 0);
 
+  const runoffGeo = new THREE.BufferGeometry();
+  runoffGeo.setAttribute('position', new THREE.Float32BufferAttribute(runoffVerts, 3));
+  runoffGeo.setIndex(runoffIdx);
+  runoffGeo.computeVertexNormals();
+  const runoffMesh = new THREE.Mesh(
+    runoffGeo,
+    new THREE.MeshStandardMaterial({ color: trk.runoffColor, roughness: 0.9, side: THREE.DoubleSide })
+  );
+  runoffMesh.receiveShadow = true;
+  worldGroup.add(runoffMesh);
+
+  const asphaltTex = makeAsphaltTexture(trk.asphaltColor);
   const roadGeo = new THREE.BufferGeometry();
   roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadVerts, 3));
-  roadGeo.setIndex(roadIndices);
+  roadGeo.setAttribute('uv', new THREE.Float32BufferAttribute(roadUvs, 2));
+  roadGeo.setIndex(roadIdx);
   roadGeo.computeVertexNormals();
   const roadMesh = new THREE.Mesh(
     roadGeo,
-    new THREE.MeshStandardMaterial({ color: trk.roadColor, roughness: 0.78, side: THREE.DoubleSide })
+    new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.78, side: THREE.DoubleSide })
   );
   roadMesh.receiveShadow = true;
   worldGroup.add(roadMesh);
 
   const wallMat = new THREE.MeshStandardMaterial({
     color: trk.railColor,
-    metalness: 0.35,
-    roughness: 0.45,
+    metalness: 0.45,
+    roughness: 0.35,
     side: THREE.DoubleSide
   });
   const lwGeo = new THREE.BufferGeometry();
@@ -1070,52 +1172,74 @@ function buildTrack(trackId) {
   rwGeo.computeVertexNormals();
   worldGroup.add(new THREE.Mesh(rwGeo, wallMat));
 
-  // Start-/Ziellinie
+  // Start-/Ziellinie + Startportal
   const startPt = trackSamples[0];
   const startTan = new THREE.Vector3().subVectors(trackSamples[1], startPt).normalize();
-  const finishMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(trk.roadWidth, 0.14, 2.4),
-    new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0x78350f })
+  const startYaw = Math.atan2(startTan.x, startTan.z);
+
+  const finishStrip = new THREE.Mesh(
+    new THREE.BoxGeometry(trk.roadWidth, 0.14, 2.5),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x334155 })
   );
-  finishMesh.position.set(startPt.x, 0.09, startPt.z);
-  finishMesh.rotation.y = Math.atan2(startTan.x, startTan.z);
-  worldGroup.add(finishMesh);
+  finishStrip.position.set(startPt.x, 0.09, startPt.z);
+  finishStrip.rotation.y = startYaw;
+  worldGroup.add(finishStrip);
+
+  const gantryGroup = new THREE.Group();
+  gantryGroup.position.set(startPt.x, 0, startPt.z);
+  gantryGroup.rotation.y = startYaw;
+  const postGeo = new THREE.BoxGeometry(1.1, 9.5, 1.1);
+  const postMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 });
+  const pLeft = new THREE.Mesh(postGeo, postMat);
+  pLeft.position.set(-(halfW + 1.5), 4.75, 0);
+  pLeft.castShadow = true;
+  const pRight = new THREE.Mesh(postGeo, postMat);
+  pRight.position.set(halfW + 1.5, 4.75, 0);
+  pRight.castShadow = true;
+  const bridge = new THREE.Mesh(
+    new THREE.BoxGeometry(trk.roadWidth + 4.2, 1.4, 1.4),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x0284c7, emissiveIntensity: 0.35 })
+  );
+  bridge.position.set(0, 9.2, 0);
+  bridge.castShadow = true;
+  gantryGroup.add(pLeft, pRight, bridge);
+  worldGroup.add(gantryGroup);
 
   // Boost-Zonen
   for (const [bx, bz] of trk.boosts) {
     const pad = new THREE.Mesh(
-      new THREE.CylinderGeometry(3.8, 3.8, 0.2, 20),
+      new THREE.CylinderGeometry(3.8, 3.8, 0.18, 20),
       new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, roughness: 0.3 })
     );
-    pad.position.set(bx, 0.12, bz);
+    pad.position.set(bx, 0.11, bz);
     worldGroup.add(pad);
   }
 
-  // Strecken-Umgebung
-  for (let i = 0; i < 48; i++) {
-    const ang = (i / 48) * Math.PI * 2;
-    const rad = 185 + (i % 4) * 30;
+  // Tribünen & Strecken-Umgebung
+  for (let i = 0; i < 52; i++) {
+    const ang = (i / 52) * Math.PI * 2;
+    const rad = 188 + (i % 4) * 28;
     const px = Math.cos(ang) * rad;
     const pz = Math.sin(ang) * rad;
     let mesh;
     if (trk.propType === 'tree') {
       mesh = new THREE.Mesh(
-        new THREE.ConeGeometry(4.5, 13 + (i % 3) * 3, 7),
-        new THREE.MeshStandardMaterial({ color: trk.propColor, roughness: 0.85 })
+        new THREE.ConeGeometry(4.4, 13 + (i % 3) * 3, 7),
+        new THREE.MeshStandardMaterial({ color: trk.propColor, roughness: 0.88 })
       );
       mesh.position.set(px, 6.5, pz);
     } else if (trk.propType === 'rock') {
       mesh = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(6.5 + (i % 3) * 2, 0),
+        new THREE.DodecahedronGeometry(6.8 + (i % 3) * 2, 0),
         new THREE.MeshStandardMaterial({ color: trk.propColor, roughness: 0.9 })
       );
       mesh.position.set(px, 4, pz);
     } else {
       mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(1.4, 16, 1.4),
+        new THREE.BoxGeometry(1.5, 17, 1.5),
         new THREE.MeshStandardMaterial({ color: trk.propColor, emissive: 0x0369a1, roughness: 0.3 })
       );
-      mesh.position.set(px, 8, pz);
+      mesh.position.set(px, 8.5, pz);
     }
     mesh.castShadow = true;
     worldGroup.add(mesh);
@@ -1286,7 +1410,6 @@ function stepRacer(r, dt, trk, active) {
   const fwdZ = Math.cos(r.yaw);
   const forwardVel = r.vx * fwdX + r.vz * fwdZ;
 
-  // Straffe GT3-Lenkung (weniger schwammig als Arcade)
   const steerScale = Math.min(1, spd / 12 + 0.25);
   r.yaw += steer * r.spec.turn * steerScale * dt;
 
@@ -1326,7 +1449,6 @@ function stepRacer(r, dt, trk, active) {
   r.vx += fwdX * thrust * dt;
   r.vz += fwdZ * thrust * dt;
 
-  // Strecken-Position bestimmen
   let bestIdx = r.sampleIdx;
   let bestDist = Infinity;
   for (let offset = -14; offset <= 20; offset++) {
@@ -1340,14 +1462,14 @@ function stepRacer(r, dt, trk, active) {
   }
   r.sampleIdx = bestIdx;
 
-  const onRoad = bestDist <= trk.roadWidth * 0.5;
-  const grip = r.drifting ? r.spec.driftGrip : (onRoad ? 0.986 : 0.925);
+  const onRoad = bestDist <= trk.roadWidth * 0.5 + 1.3;
+  const grip = r.drifting ? r.spec.driftGrip : (onRoad ? 0.986 : 0.935);
   r.vx *= Math.pow(grip, dt * 60);
   r.vz *= Math.pow(grip, dt * 60);
 
   const maxSpd = onRoad
     ? (r.boosting ? r.spec.topSpeed * 1.2 : r.spec.topSpeed) * (r.isPlayer ? 1 : r.skill)
-    : r.spec.topSpeed * 0.5;
+    : r.spec.topSpeed * 0.62;
 
   const curSpd = Math.hypot(r.vx, r.vz);
   if (curSpd > maxSpd) {
@@ -1358,13 +1480,12 @@ function stepRacer(r, dt, trk, active) {
   r.x += r.vx * dt;
   r.z += r.vz * dt;
 
-  // Leitplanken-Begrenzung: spürbarer Tempo-Verlust bei Kontakt
   r.wallCd = Math.max(0, r.wallCd - dt);
   const sp = trackSamples[r.sampleIdx];
   const dx = r.x - sp.x;
   const dz = r.z - sp.z;
   const dist = Math.hypot(dx, dz);
-  const maxWall = trk.roadWidth * 0.5 - 1.75;
+  const maxWall = trk.roadWidth * 0.5 + 3.2;
   if (dist > maxWall && dist > 0.001) {
     const nx = dx / dist;
     const nz = dz / dist;
@@ -1378,7 +1499,6 @@ function stepRacer(r, dt, trk, active) {
     }
   }
 
-  // Runden-Zählung über Start-/Ziellinie
   if (active && !r.finished && r.sampleIdx < 14 && r.progress % trackSamples.length > trackSamples.length * 0.75) {
     if (r.lap >= TOTAL_LAPS) {
       r.finished = true;
@@ -1434,8 +1554,6 @@ function finishRace() {
 }
 
 function update(dt) {
-  const trk = TRACKS.find(t => t.id === selectedTrackId) || TRACKS[0];
-
   if (mode === 'menu') {
     if (previewCarMesh) previewCarMesh.rotation.y += dt * 0.85;
     const sideOffset = window.innerWidth > 760 ? -2.2 : 0;
@@ -1444,6 +1562,8 @@ function update(dt) {
     renderer.render(scene, camera);
     return;
   }
+
+  const trk = TRACKS.find(t => t.id === selectedTrackId) || TRACKS[0];
 
   if (mode === 'countdown') {
     countdown -= dt;
